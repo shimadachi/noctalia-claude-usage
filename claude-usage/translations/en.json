@@ -1,0 +1,102 @@
+{
+  "title": "Claude Usage",
+  "window": {
+    "session": "Session (5h)",
+    "weekly": "Weekly",
+    "weekly_model": "Weekly · {model}",
+    "session_model": "Session · {model}",
+    "other": "Other limit"
+  },
+  "status": {
+    "loading": "Loading usage…",
+    "refreshing": "Refreshing…"
+  },
+  "tooltip": {
+    "resets_in": "resets in {duration}",
+    "status": "Status"
+  },
+  "panel": {
+    "updated": "Updated {ago}",
+    "just_now": "just now",
+    "ago": "{duration} ago",
+    "refresh": "Refresh",
+    "close": "Close",
+    "resets_in": "Resets in {duration}",
+    "has_reset": "Window has reset",
+    "no_reset": "No reset time reported",
+    "elapsed_tooltip": "{percent}% of this window's time has passed"
+  },
+  "extra": {
+    "title": "Extra usage",
+    "of": "{used} of {limit}"
+  },
+  "error": {
+    "no_credentials": {
+      "title": "Not signed in",
+      "body": "No Claude Code session found. Run `claude` in a terminal and sign in with your Claude account."
+    },
+    "expired": {
+      "title": "Session expired",
+      "body": "Claude Code could not renew the session automatically. Run `claude` once; sign in again if it asks."
+    },
+    "unauthorized": {
+      "title": "Sign-in rejected",
+      "body": "Claude did not accept the stored session. Run `claude` and sign in again."
+    },
+    "rate_limited": {
+      "title": "Rate limited",
+      "body": "Claude is throttling usage requests. Trying again shortly."
+    },
+    "offline": {
+      "title": "Can't reach Claude",
+      "body": "Check your network connection. Trying again in a minute."
+    },
+    "bad_response": {
+      "title": "Unexpected response",
+      "body": "Claude's usage service answered in a way this plugin doesn't understand."
+    }
+  },
+  "settings": {
+    "refresh_minutes": {
+      "label": "Refresh interval (minutes)",
+      "description": "How often usage is fetched. Opening the panel also refreshes stale numbers."
+    },
+    "warn_percent": {
+      "label": "Warning threshold (%)",
+      "description": "Usage at or above this is drawn in the tertiary color."
+    },
+    "critical_percent": {
+      "label": "Critical threshold (%)",
+      "description": "Usage at or above this is drawn in the error color."
+    },
+    "show_pace_marker": {
+      "label": "Show pace marker",
+      "description": "Mark on each meter how much of the window's time has passed. A fill past the mark is ahead of pace."
+    },
+    "auto_renew": {
+      "label": "Renew expired session",
+      "description": "When the stored session has expired, run `claude -p /status` in the background so Claude Code renews it. Makes no model call."
+    },
+    "config_dir": {
+      "label": "Claude config folder",
+      "description": "Folder holding .credentials.json. Empty uses $CLAUDE_CONFIG_DIR, then ~/.claude."
+    },
+    "display": {
+      "label": "Bar display",
+      "description": "Which usage window the bar shows.",
+      "option": {
+        "both": "Session and weekly",
+        "session": "Session (5h)",
+        "weekly": "Weekly",
+        "highest": "Highest of all limits"
+      }
+    },
+    "show_icon": {
+      "label": "Show icon"
+    },
+    "colorize": {
+      "label": "Color by usage",
+      "description": "Tint the bar value when it crosses the warning or critical threshold."
+    }
+  }
+}

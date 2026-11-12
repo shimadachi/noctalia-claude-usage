@@ -1,0 +1,127 @@
+# Claude Usage: your Claude plan limits in the bar, with a detail panel.
+#
+# Architecture: the [[service]] is the only entry that touches the network. It
+# publishes one normalized report through noctalia.state; the bar [[widget]]
+# and the [[panel]] only draw it.
+#
+# plugin_api 43 (Noctalia 5.4): argv runAsync (24), container tooltips (32),
+# content-height panels (42) and the surface_container color roles (43).
+
+id = "adacchi/claude-usage"
+name = "Claude Usage"
+version = "1.0.0"
+plugin_api = 43
+author = "adacchi"
+license = "MIT"
+icon = "sparkles"
+description = "Claude plan usage (5-hour session, weekly and per-model limits) in the bar, with a detail panel."
+tags = ["bar", "panel", "service", "ai", "indicator"]
+# claude: renews an expired session. env: only with a custom config folder.
+# Both optional.
+dependencies = ["claude", "env"]
+
+# ── Plugin settings (Settings → Plugins → Claude Usage) ─────────────────────
+
+[[setting]]
+key = "refresh_minutes"
+type = "int"
+label_key = "settings.refresh_minutes.label"
+description_key = "settings.refresh_minutes.description"
+default = 5
+min = 2
+max = 120
+
+[[setting]]
+key = "warn_percent"
+type = "int"
+label_key = "settings.warn_percent.label"
+description_key = "settings.warn_percent.description"
+default = 75
+min = 5
+max = 100
+step = 5
+
+[[setting]]
+key = "critical_percent"
+type = "int"
+label_key = "settings.critical_percent.label"
+description_key = "settings.critical_percent.description"
+default = 90
+min = 5
+max = 100
+step = 5
+
+[[setting]]
+key = "show_pace_marker"
+type = "bool"
+label_key = "settings.show_pace_marker.label"
+description_key = "settings.show_pace_marker.description"
+default = true
+
+[[setting]]
+key = "auto_renew"
+type = "bool"
+label_key = "settings.auto_renew.label"
+description_key = "settings.auto_renew.description"
+default = true
+
+[[setting]]
+key = "config_dir"
+type = "folder"
+label_key = "settings.config_dir.label"
+description_key = "settings.config_dir.description"
+default = ""
+advanced = true
+
+# ── Entries ─────────────────────────────────────────────────────────────────
+
+# One poller for the whole shell, however many bars and monitors.
+[[service]]
+id = "poller"
+entry = "service.luau"
+
+[[widget]]
+id = "usage"
+entry = "widget.luau"
+
+  # Right click refreshes. Declared as a binding so it shows up in the widget's
+  # settings and can be rebound. Left click (onClick) opens the panel.
+  [widget.actions]
+  right = "plugin adacchi/claude-usage:poller all refresh"
+
+  [[widget.setting]]
+  key = "display"
+  type = "select"
+  label_key = "settings.display.label"
+  description_key = "settings.display.description"
+  default = "both"
+  options = [
+    { value = "both", label_key = "settings.display.option.both" },
+    { value = "session", label_key = "settings.display.option.session" },
+    { value = "weekly", label_key = "settings.display.option.weekly" },
+    { value = "highest", label_key = "settings.display.option.highest" },
+  ]
+
+  [[widget.setting]]
+  key = "show_icon"
+  type = "bool"
+  label_key = "settings.show_icon.label"
+  default = true
+
+  [[widget.setting]]
+  key = "colorize"
+  type = "bool"
+  label_key = "settings.colorize.label"
+  description_key = "settings.colorize.description"
+  default = true
+
+# Open with: noctalia msg panel-toggle adacchi/claude-usage:panel
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 380
+height = "content"
+max_height = 640
+placement = "attached"
+position = "auto"
+open_near_click = true
