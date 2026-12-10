@@ -1,0 +1,6 @@
+{
+  "tile.label": "CPU Boost",
+  "tile.unavailable": "No Boost",
+  "error.not_installed": "CPU Boost: run this to install the helper",
+  "error.failed": "Could not switch CPU Boost"
+}

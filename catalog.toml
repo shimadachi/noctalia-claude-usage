@@ -2,8 +2,8 @@
 # Index of every plugin this source ships: the minimum needed to render, search,
 # and compat-check the list. The per-plugin plugin.toml stays authoritative; the
 # host re-reads it on enable. Keep one [[plugin]] row per plugin subdirectory.
-# Keep id, name, version, plugin_api, author, tags, etc. in sync with
-# claude-usage/plugin.toml, and bump updated_at when you release a new version.
+# Keep id, name, version, plugin_api, author, tags, etc. in sync with that
+# plugin's plugin.toml, and bump updated_at when you release a new version.
 
 [[plugin]]
 id = "adacchi/claude-usage"
@@ -17,3 +17,16 @@ icon = "sparkles"
 description = "Claude plan usage (5-hour session, weekly and per-model limits) in the bar, with a detail panel."
 plugin_api = 43
 tags = ["bar", "panel", "service", "ai", "indicator"]
+
+[[plugin]]
+id = "adacchi/cpu-boost"
+name = "CPU Boost"
+version = "1.0.0"
+updated_at = 1796935899
+added_at = 1796935899
+author = "adacchi"
+license = "MIT"
+icon = "rocket"
+description = "Control center tile that switches CPU frequency boost on and off."
+plugin_api = 24
+tags = ["shortcut", "hardware", "system"]
