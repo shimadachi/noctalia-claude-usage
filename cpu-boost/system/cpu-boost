@@ -1,0 +1,56 @@
+#!/bin/sh
+# cpu-boost - read or switch CPU frequency boost.
+#
+#   cpu-boost status    print "on" or "off" (needs no privileges)
+#   cpu-boost on|off    enable or disable boost
+#
+# Only the write to $BOOST runs as root. An unprivileged caller is elevated for
+# exactly that step by polkit (see local.cpu-boost.policy). The path is fixed and
+# the argument only selects between two constants, so nothing the caller controls
+# reaches the privileged write.
+
+set -eu
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+
+BOOST=/sys/devices/system/cpu/cpufreq/boost
+INSTALLED=/usr/local/bin/cpu-boost
+
+die() {
+    printf 'cpu-boost: %s\n' "$1" >&2
+    exit 1
+}
+
+usage() {
+    echo 'usage: cpu-boost status|on|off' >&2
+    exit 2
+}
+
+[ $# -eq 1 ] || usage
+case $1 in
+    status) value= ;;
+    on) value=1 ;;
+    off) value=0 ;;
+    *) usage ;;
+esac
+
+[ -e "$BOOST" ] || die "$BOOST does not exist (not supported by this CPU or cpufreq driver)"
+
+if [ "$1" = status ]; then
+    read -r current < "$BOOST"
+    case $current in
+        1) echo on ;;
+        0) echo off ;;
+        *) die "unexpected value in $BOOST: $current" ;;
+    esac
+    exit 0
+fi
+
+if [ "$(id -u)" -ne 0 ]; then
+    # Elevate the root-owned installed copy, never $0: that may be user-writable.
+    [ -x "$INSTALLED" ] || die "$INSTALLED is not installed, run install.sh first"
+    pkexec "$INSTALLED" "$1"
+    exit 0
+fi
+
+printf '%s\n' "$value" > "$BOOST" || die "could not write $value to $BOOST"

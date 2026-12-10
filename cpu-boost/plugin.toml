@@ -1,0 +1,14 @@
+id           = "adacchi/cpu-boost"
+name         = "CPU Boost"
+version      = "1.0.0"
+plugin_api   = 24 # argument-array form of noctalia.runAsync
+author       = "adacchi"
+license      = "MIT"
+icon         = "rocket"
+description  = "Control center tile that switches CPU frequency boost on and off."
+tags         = ["shortcut", "hardware", "system"]
+dependencies = ["pkexec"]
+
+[[shortcut]]
+id    = "toggle"
+entry = "shortcut.luau"
