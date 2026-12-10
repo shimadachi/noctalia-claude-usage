@@ -28,7 +28,7 @@ through `/sys/devices/system/cpu/cpufreq/boost`.
 Add this repository as a plugin source and enable the plugin:
 
 ```sh
-noctalia msg plugins source add adacchi git https://github.com/shimadachi/noctalia-claude-usage
+noctalia msg plugins source add adacchi git https://github.com/shimadachi/noctalia-plugins
 noctalia msg plugins enable adacchi/cpu-boost
 ```
 
