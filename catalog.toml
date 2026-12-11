@@ -8,8 +8,8 @@
 [[plugin]]
 id = "adacchi/claude-usage"
 name = "Claude Usage"
-version = "1.0.0"
-updated_at = 1794465613
+version = "1.0.1"
+updated_at = 1796968705
 added_at = 1794465613
 author = "adacchi"
 license = "MIT"

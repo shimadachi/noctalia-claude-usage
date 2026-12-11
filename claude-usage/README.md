@@ -62,7 +62,8 @@ limits), whether to show the icon, and whether to color the value by usage.
   never refreshes the token itself.
 - **Network**: `GET https://api.anthropic.com/api/oauth/usage` with that token, and nothing else. This is the endpoint
   behind Claude Code's `/usage`; it is undocumented and may change.
-- **Writes** `report.json` (the last usage numbers, no token) in the plugin's data directory.
+- **Writes** `report.json` (the last usage numbers, no token) and a copy of the logo font in the plugin's data
+  directory.
 - **Spawns** `claude -p /status --no-session-persistence` when the stored session has expired or is rejected (at most
   once every 10 minutes), so Claude Code renews and saves it. That command makes no model call and keeps no
   transcript. Turn it off with "Renew expired session"; the last known usage then stays on screen until you next use
