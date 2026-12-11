@@ -12,7 +12,35 @@ M.PANEL_ID = "adacchi/claude-usage:panel"
 -- The Claude mark ships as a one-glyph font rather than an image, so the shell
 -- colors it like any other text: palette roles, alpha, the bar's foreground.
 local LOGO_CHAR = utf8.char(0xE000)
-local logoFont = noctalia.loadFont("fonts/claude-icons.otf")
+local LOGO_FONT = "fonts/claude-icons.otf"
+
+-- Where to load the font from: a copy in the plugin's data directory. The shell
+-- keeps a font registered by path until it exits, so loading it from the plugin
+-- folder breaks once that folder moves (a local copy replaced by a git install):
+-- the dead path can win over the new one and the logo draws as an empty box. The
+-- data directory is the same for every install and outlives an uninstall.
+local function logoFontPath(): string
+  local dir = noctalia.pluginDataDir()
+  local font = noctalia.readFile(LOGO_FONT)
+  if not dir or not font then
+    return LOGO_FONT
+  end
+  local path = `{dir}/claude-icons.otf`
+  if noctalia.readFile(path) == font then
+    return path
+  end
+  -- The bar, panel and service load this file at the same time: write aside under
+  -- a name unique to this script, then rename, so none of them reads half a font.
+  local id = string.gsub(tostring({}), "%W", "")
+  local temp = `{path}.{id}`
+  if noctalia.writeFile(temp, font) and noctalia.renameFile(temp, path) then
+    return path
+  end
+  noctalia.removeFile(temp)
+  return LOGO_FONT
+end
+
+local logoFont = noctalia.loadFont(logoFontPath())
 
 -- The Claude mark at `size` px. `props` takes the usual label props (key,
 -- color, opacity); an unset color follows the host, like any label.
